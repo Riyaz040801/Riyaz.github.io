@@ -16,11 +16,13 @@ import {
 } from '../data/site';
 import { projects, categories } from '../data/projects';
 import { moments } from '../data/moments';
+import { games } from '../data/games';
 import Scene3D from '../components/Scene3D.astro';
 import Cursor from '../components/Cursor.astro';
 import Logo from '../components/Logo.astro';
 import TimelineFx from '../components/TimelineFx.astro';
 import Marquee from '../components/Marquee.astro';
+import FeaturedGames from '../components/FeaturedGames.astro';
 import heroImage from '../assets/work/3d/car-garage.png';
 import profile from '../assets/site/profile.jpeg';
 import portrait from '../assets/site/portrait.jpg';
@@ -31,9 +33,9 @@ const year = new Date().getFullYear();
 const [firstName] = site.name.split(' ');
 
 // Full-size versions for the lightbox (never larger than the original).
-// Projects come first, then moments — so a moment's gallery index is projects.length + i.
+// Order: projects, then moments, then featured games. Gallery indexes below rely on it.
 const galleries = await Promise.all(
-  [...projects, ...moments].map(async (p) => ({
+  [...projects, ...moments, ...games].map(async (p) => ({
     title: p.title,
     images: await Promise.all(
       p.images.map(async ({ src, alt }) => {
@@ -45,6 +47,7 @@ const galleries = await Promise.all(
 );
 
 const nav = [
+  { href: '#games', label: 'Games' },
   { href: '#work', label: 'Work' },
   { href: '#skills', label: 'Skills' },
   { href: '#career', label: 'Career' },
@@ -141,6 +144,9 @@ const nav = [
         looks right and works right.
       </p>
     </section>
+
+    <!-- ============ FEATURED GAMES ============ -->
+    <FeaturedGames galleryOffset={projects.length + moments.length} />
 
     <!-- ============ WORK ============ -->
     <section id="work" class="section container" aria-labelledby="work-title">
@@ -545,7 +551,7 @@ const nav = [
       btn.addEventListener('click', () => {
         current = galleries[Number(btn.dataset.gallery)];
         title.textContent = current.title;
-        show(0);
+        show(Number(btn.dataset.index ?? 0));
         dialog.showModal();
       }),
     );

@@ -145,6 +145,7 @@ export const software = [
   'Unreal Engine 5',
   'Blueprints',
   'Unity',
+  'Godot',
   'Substance Painter',
   'Photoshop',
   'Illustrator',

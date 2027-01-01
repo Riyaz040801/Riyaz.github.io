@@ -1,0 +1,200 @@
+/* =========================================================
+   Featured games
+   ========================================================= */
+.game {
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  border-radius: calc(var(--radius) + 8px);
+}
+.game + .game {
+  margin-top: clamp(1.5rem, 4vw, 2.5rem);
+}
+.game-top {
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+}
+.game-media {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+  align-content: start;
+  min-width: 0;
+}
+.game-shot {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  padding: 0;
+  border: 1px solid var(--glass-line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-2);
+  cursor: zoom-in;
+}
+.game-shot.main {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+}
+.game-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.game-shot:hover img {
+  transform: scale(1.05);
+}
+.more {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(8, 8, 8, 0.6);
+  color: #fff;
+  font: 600 1.1rem var(--font-head);
+}
+.game-info {
+  padding: 0.25rem clamp(0.25rem, 1vw, 0.75rem);
+  align-self: center;
+}
+.game-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--c3);
+}
+.game-status::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 2px solid var(--c3);
+}
+.game-status.live::before {
+  background: var(--c3);
+}
+.game-info h3 {
+  margin-top: 0.6rem;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 700;
+}
+.game-tagline {
+  margin-top: 0.5rem;
+  font: 500 1.05rem/1.4 var(--font-head);
+}
+.game-summary {
+  margin-top: 0.9rem;
+  color: var(--muted);
+}
+.game-credit {
+  margin-top: 1rem;
+  font-weight: 500;
+}
+.game-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+  margin: 1.4rem 0;
+}
+.game-facts div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.game-facts dt {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.game-facts dd {
+  margin: 0;
+  font: 700 1.5rem/1.2 var(--font-head);
+}
+.game-info .actions {
+  margin-top: 1.5rem;
+}
+.game-more {
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+  padding: clamp(1.25rem, 2.5vw, 1.75rem) clamp(0.25rem, 1vw, 0.75rem) 0.5rem;
+  border-top: 1px solid var(--glass-line);
+}
+.game-more h5 {
+  margin: 0;
+  font: 600 1rem/1.3 var(--font-head);
+}
+.built {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 1.25rem 1.75rem;
+}
+.built p {
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.roadmap {
+  display: grid;
+  gap: 1.75rem clamp(1.5rem, 3vw, 2.5rem);
+}
+.road ul {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+.road li {
+  position: relative;
+  padding-left: 1.75rem;
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+/* Markers: filled tick = done, half-filled = in progress, empty = to do */
+.road li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.2rem;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1.5px solid var(--muted);
+  border-radius: 50%;
+}
+.road-done li::before {
+  border-color: var(--c3);
+  background: var(--c3);
+}
+.road-done li::after {
+  content: '';
+  position: absolute;
+  left: 5.5px;
+  top: calc(0.2rem + 3px);
+  width: 5px;
+  height: 8px;
+  box-sizing: border-box;
+  border: solid var(--ink);
+  border-width: 0 1.5px 1.5px 0;
+  rotate: 45deg;
+}
+.road-doing li::before {
+  border-color: var(--c3);
+  background: linear-gradient(90deg, var(--c3) 50%, transparent 50%);
+}
+.road-next li {
+  color: var(--muted);
+}
+@media (min-width: 760px) {
+  .roadmap {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (min-width: 1000px) {
+  .game-top {
+    grid-template-columns: 1.25fr 1fr;
+  }
+  .game.flip .game-top {
+    grid-template-columns: 1fr 1.25fr;
+  }
+  .game.flip .game-media {
+    order: 2;
+  }
+}

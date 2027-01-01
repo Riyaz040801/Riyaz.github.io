@@ -262,6 +262,7 @@ ol {
 }
 .top-cta {
   justify-self: end;
+  white-space: nowrap;
   color: var(--text);
   text-decoration: none;
   font-weight: 600;
@@ -280,6 +281,11 @@ ol {
   display: none;
 }
 
+@media (max-width: 900px) {
+  .pill a {
+    padding-inline: 0.75rem;
+  }
+}
 @media (max-width: 760px) {
   .topbar {
     grid-template-columns: auto 1fr auto;

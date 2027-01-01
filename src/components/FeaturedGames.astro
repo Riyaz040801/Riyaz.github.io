@@ -1,0 +1,109 @@
+---
+import { Picture } from 'astro:assets';
+import { games } from '../data/games';
+import '../styles/games.css';
+
+interface Props {
+  /** Index of the first game in the page's gallery list. */
+  galleryOffset: number;
+}
+const { galleryOffset } = Astro.props;
+const columns = [
+  { key: 'done', label: 'Done' },
+  { key: 'doing', label: 'In progress' },
+  { key: 'next', label: 'Still to do' },
+] as const;
+---
+
+<section id="games" class="section container" aria-labelledby="games-title">
+  <div class="section-head reveal">
+    <div>
+      <p class="eyebrow">My games</p>
+      <h2 id="games-title">Featured <span class="grad">games</span></h2>
+    </div>
+  </div>
+
+  {
+    games.map((g, i) => (
+      <article class:list={['game glass', { flip: i % 2 === 1 }]}>
+        <div class="game-top">
+          <div class="game-media reveal">
+            {g.images.slice(0, 5).map((img, n) => (
+              <button
+                type="button"
+                class:list={['game-shot', { main: n === 0 }]}
+                data-gallery={galleryOffset + i}
+                data-index={n}
+                data-cursor="View"
+                aria-label={`Open ${g.title} image ${n + 1}: ${img.alt}`}
+              >
+                <Picture
+                  src={img.src}
+                  formats={['avif', 'webp']}
+                  fallbackFormat="jpg"
+                  widths={n === 0 ? [480, 760, 1280] : [240, 400]}
+                  sizes={n === 0 ? '(min-width: 1000px) 620px, 90vw' : '(min-width: 1000px) 150px, 24vw'}
+                  alt=""
+                  loading="lazy"
+                />
+                {n === 4 && g.images.length > 5 && <span class="more">+{g.images.length - 5}</span>}
+              </button>
+            ))}
+          </div>
+
+          <div class="game-info reveal">
+            <p class:list={['game-status', { live: g.status.live }]}>{g.status.label}</p>
+            <h3>{g.title}</h3>
+            <p class="game-tagline">{g.tagline}</p>
+            <p class="game-summary">{g.summary}</p>
+            <p class="game-credit">{g.credit}</p>
+            <dl class="game-facts">
+              {g.facts.map((f) => (
+                <div>
+                  <dt>{f.label}</dt>
+                  <dd>{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <ul class="tags">{g.tools.map((t) => <li>{t}</li>)}</ul>
+            {g.links.length > 0 && (
+              <div class="actions">
+                {g.links.map((l) => (
+                  <a class="btn btn-primary" href={l.href} target="_blank" rel="noopener noreferrer">
+                    {l.label} <span aria-hidden="true">↗</span>
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div class="game-more reveal">
+          <h4 class="col-title">{g.builtTitle}</h4>
+          {g.built.length > 0 && (
+            <ul class="built">
+              {g.built.map((b) => (
+                <li>
+                  <h5>{b.title}</h5>
+                  <p>{b.text}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+          {g.roadmap && (
+            <div class="roadmap">
+              {columns.map((c) => (
+                <div class={`road road-${c.key}`}>
+                  <h5>{c.label}</h5>
+                  <ul>
+                    {g.roadmap![c.key].map((item) => <li>{item}</li>)}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </article>
+    ))
+  }
+</section>
